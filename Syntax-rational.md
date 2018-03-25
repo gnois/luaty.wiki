@@ -36,4 +36,4 @@ var xxx = ....
 
 3. Why is parenthesis needed when calling function with a table or a string? 
 
-By the same [*philosophy*](https://wiki.python.org/moin/TOOWTDI), when there are more than one arguments, explicit parenthesis is the only way that works.
+In the same [*spirit*](https://wiki.python.org/moin/TOOWTDI), when there are more than one arguments, explicit parenthesis is the only way that works.
