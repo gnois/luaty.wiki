@@ -1,7 +1,6 @@
 Luaty is born out of love of Moonscript's indent based syntax. 
-However, Moonscript's brevity also comes with some quirks which can only be [documented](https://moonscript.org/reference/#the-language/function-literals/considerations) but not [solved](https://github.com/leafo/moonscript/issues/186). 
-With that in mind, Luaty is deliberately skim on features, to minimize accidental ambiguity in the language and maximize code similarity to Lua. Unlike Moonscript that stacks many powerful language constructs, Luaty values Lua's simplicity and functional roots.
+However, Moonscript's brevity also brings some quirks which can only be [documented](https://moonscript.org/reference/#the-language/function-literals/considerations) but not [solved](https://github.com/leafo/moonscript/issues/186). 
+With that in mind, Luaty is deliberately skim on features. In fact, a Lua editor with syntax highlighting could work with Luaty file, by simply adding 'var' and 'enum' as keywords.
 
-Being a transpiler allows Luaty to catch some common mistakes that saves us debugging time. Luaty has a builtin linter not dissimilar to Moonscript [linter](http://moonscript.org/reference/command_line.html#command-line-tools/moonc/linter), but more comprehensive. The aim is that if it compiles in Luaty, it should run in Lua. 
-
+Being a transpiler allows Luaty to catch some coding mistakes during transpiling. Luaty has a builtin checker like [Moonscript linter](http://moonscript.org/reference/command_line.html#command-line-tools/moonc/linter), but more comprehensive. The aim is that if it compiles in Luaty, it should be runnable in Lua. 
 
