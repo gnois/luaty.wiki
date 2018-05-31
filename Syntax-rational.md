@@ -1,25 +1,24 @@
 
 1. Why is `:` not supported? Explicitly specifying `@` or `self` is ugly.
-2. Why is `function f(x)` statement not supported?
 
-Both `:` and function statement are [syntactic sugar](https://www.lua.org/manual/5.1/manual.html#2.5.9) in Lua.
-Consider:
+Colon syntax `:` is a [syntactic sugar](https://www.lua.org/manual/5.1/manual.html#2.5.9) in Lua. It is not applicable in all situation. Consider:
 
 ```
 -- Declaration
 local t = {
   num = 10
-  , e = function(self, n)              -- neither function statement nor `:` can be used
+  , e = function(self, n)         -- `:` cannot be used
     return self.num - n
 }
 
--- function t:['long-name'](...) end   -- not valid
+-- function t:['long-name'](...) end     -- `:` cannot be used
 
 -- Invocation
-t['long-name'](t, n)                   -- cannot use `:`, t need to be specified explicitly
+t['long-name'](t, n)         -- `:` cannot be used, t need to be specified explicitly
+
 ```
 
-They are not applicable in all situation. But in Luaty, using `@` for invocation *just works*.
+Luaty tries to be explicit and consistent. For invocation, using `@` *just works*. 
 ```
 t['long-name'](@, n)
 ```
