@@ -9,31 +9,18 @@ Consider:
 -- Declaration
 local t = {
   num = 10
-  , e = function(self, n)                        -- neither function statement nor `:` can be used
+  , e = function(self, n)              -- neither function statement nor `:` can be used
     return self.num - n
 }
 
--- function t:['long-name'](...) end             -- not valid
+-- function t:['long-name'](...) end   -- not valid
 
 -- Invocation
-t['long-name'](t, n)                             -- cannot use `:`, t need to be specified explicitly
+t['long-name'](t, n)                   -- cannot use `:`, t need to be specified explicitly
 ```
 
-
-They are not applicable in all situation. It actually gets better in Luaty. Using `@` for invocation *just works*.
+They are not applicable in all situation. But in Luaty, using `@` for invocation *just works*.
 ```
 t['long-name'](@, n)
 ```
 In the Lua output, `t` will be evaluated only once, as specified by [the manual](https://www.lua.org/manual/5.1/manual.html#2.5.8).
-
-
-Luaty prefers [*only one way to do it*](https://wiki.python.org/moin/TOOWTDI). Whenever a (function) declaration is needed in Luaty, it always starts with
-
-```
-var xxx = ....
-```
-
-
-3. Why is parenthesis needed when calling function with a table or a string? 
-
-In the same [*spirit*](https://wiki.python.org/moin/TOOWTDI), when there are more than one arguments, explicit parenthesis is the only way that works.
